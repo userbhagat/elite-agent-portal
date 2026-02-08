@@ -1,0 +1,19 @@
+{
+  "users": [
+    {
+      "id": "1770532665051",
+      "username": "02light",
+      "email": "soulbhagat@gmail.com",
+      "password": "bhagat46soul",
+      "stats": {
+        "wins": 0,
+        "matches": 0,
+        "kills": 0,
+        "rank": "Rookie"
+      },
+      "history": [],
+      "bgmiName": "02 | LIGHT",
+      "avatar": "https://instagram.fblr2-3.fna.fbcdn.net/v/t51.2885-19/562847907_17891062872351307_2269055736639421022_n.jpg?stp=dst-jpg_s320x320_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fblr2-3.fna.fbcdn.net&_nc_cat=107&_nc_oc=Q6cZ2QG8roL6GnvD9sln-CuXLDK52htAyXM62As6F-KeiI6eNrFZoZDnLwLCtggUUZmBNT4&_nc_ohc=O7eUlKm7io0Q7kNvwH1OHGG&_nc_gid=Zq9svVjKtjXS-e6RE3jeTg&edm=AOQ1c0wBAAAA&ccb=7-5&oh=00_Afs6ALND1Zp1idqiTqwj-HHHKAB5K_xbWCgbrzpHMiWQBg&oe=698E23D5&_nc_sid=8b3546"
+    }
+  ]
+}

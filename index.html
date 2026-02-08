@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteAgent | BGMI Pro Scrims & Cash Tournaments</title>
+    <meta name="description"
+        content="Join primary BGMI tournaments and scrims. Win cash prizes and rise through the leaderboards on the most professional esports platform.">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <nav>
+        <a href="#" class="nav-brand" onclick="switchView('home')">ELITE<span>AGENT</span></a>
+        <div class="nav-links">
+            <a href="#" class="nav-link" data-view="home">Home</a>
+            <a href="#" class="nav-link" data-view="tournaments">Matches</a>
+            <a href="#" class="nav-link" data-view="leaderboard">Leaderboard</a>
+            <a href="#" class="nav-link" data-view="profile">Profile</a>
+        </div>
+        <div class="nav-auth" id="auth-buttons">
+            <!-- Injected by JS -->
+        </div>
+    </nav>
+
+    <!-- Announcement Bar -->
+    <div
+        style="background: var(--neon-purple); color: white; padding: 10px; text-align: center; font-size: 0.8rem; font-weight: 700; margin-top: 70px;">
+        📢 SEASON 2 REGISTRATIONS ARE NOW OPEN! JOIN DISCORD FOR 24/7 SUPPORT.
+    </div>
+
+    <main id="app-content">
+
+        <!-- Hero Section -->
+        <section class="hero" id="home-view">
+            <div class="hero-content fade-in">
+                <span class="section-tag">Welcome to the Arena</span>
+                <h1>BGMI PRO SCRIMS & <br><span>CASH TOURNAMENTS</span></h1>
+                <p>The ultimate destination for competitive BGMI players. Register for upcoming matches, track your
+                    performance, and win real cash rewards.</p>
+
+                <div class="hero-btns">
+                    <button class="btn btn-primary" onclick="switchView('tournaments')">Register Now</button>
+                    <button class="btn btn-outline" style="margin-left: 1rem;">View Matches</button>
+                </div>
+
+                <!-- Countdown for next big event -->
+                <div class="countdown" id="main-countdown">
+                    <div class="timer-item">
+                        <span class="timer-value" id="days">00</span>
+                        <span class="timer-label">Days</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-value" id="hours">00</span>
+                        <span class="timer-label">Hrs</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-value" id="minutes">00</span>
+                        <span class="timer-label">Min</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-value" id="seconds">00</span>
+                        <span class="timer-label">Sec</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 4rem; display: flex; gap: 1.5rem; justify-content: center;">
+                    <button class="btn btn-outline"
+                        style="padding: 0.5rem 1rem; border-radius: 50px; display: flex; align-items: center; gap: 8px;">
+                        Join Discord
+                    </button>
+                    <button class="btn btn-outline"
+                        style="padding: 0.5rem 1rem; border-radius: 50px; display: flex; align-items: center; gap: 8px;">
+                        WhatsApp Hub
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tournaments View -->
+        <section id="tournaments-view" class="hidden">
+            <span class="section-tag">Active Deployments</span>
+            <h2 class="section-title">UPCOMING <span>MATCHES</span></h2>
+            <div class="grid" id="tournament-grid">
+                <!-- Cards injected by JS -->
+            </div>
+        </section>
+
+        <!-- Tournament Detail -->
+        <section id="detail-view" class="hidden">
+            <div id="tourney-detail-content">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Profile / Dashboard -->
+        <section id="profile-view" class="hidden dashboard">
+            <div class="profile-card">
+                <img id="prof-avatar-img" src="https://api.dicebear.com/7.x/pixel-art/svg?seed=Elite"
+                    class="profile-img" alt="avatar">
+                <div class="profile-info">
+                    <h2 id="prof-username" class="font-gaming">Agent Name</h2>
+                    <p id="prof-email" style="color: var(--text-secondary);">agent@elite.com</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;" id="prof-gaming-info">
+                        <span id="prof-bgmi-id">ID: --</span>
+                        <span id="prof-bgmi-name">IGN: --</span>
+                    </div>
+                    <div id="profile-action-area"></div>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <h4>Missions Won</h4>
+                    <span class="value" id="stat-wins">0</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Engagements</h4>
+                    <span class="value" id="stat-losses">0</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Kills</h4>
+                    <span class="value">1.4K</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Earnings</h4>
+                    <span class="value">₹4.5K</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 5rem;">
+                <h3 class="font-gaming" style="margin-bottom: 2.5rem;">Mission <span>Logs</span></h3>
+                <div id="history-list">
+                    <!-- History injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard View -->
+        <section id="leaderboard-view" class="hidden">
+            <span class="section-tag">Top Operatives</span>
+            <h2 class="section-title">GLOBAL <span>LEADERBOARD</span></h2>
+            <div
+                style="background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border); overflow: hidden;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead style="background: rgba(255,255,255,0.05);">
+                        <tr>
+                            <th style="padding: 1.5rem;">Rank</th>
+                            <th style="padding: 1.5rem;">Agent</th>
+                            <th style="padding: 1.5rem;">Wins</th>
+                            <th style="padding: 1.5rem;">Earnings</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Auth Views (Login/Signup/Edit) -->
+        <div id="login-view" class="auth-wrapper hidden">
+            <div class="auth-card">
+                <h2 class="font-gaming" style="margin-bottom: 2rem;">Access <span>Portal</span></h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Agency Email</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="agent@elite.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-pass" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; margin-top: 1rem;">Authorize</button>
+                </form>
+                <div id="login-error" style="color: var(--neon-red); margin-top: 1rem; font-size: 0.8rem;"></div>
+                <p style="text-align: center; margin-top: 2rem; color: var(--text-secondary); font-size: 0.85rem;">
+                    New recruit? <a href="#" id="go-signup" style="color: var(--neon-green);">Apply Now</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="signup-view" class="auth-wrapper hidden">
+            <div class="auth-card">
+                <h2 class="font-gaming" style="margin-bottom: 2rem;">Recruit <span>Application</span></h2>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="signup-username" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="signup-email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>BGMI ID</label>
+                        <input type="text" id="signup-bgmi-id" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signup-pass" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Join
+                        Agency</button>
+                </form>
+                <div id="signup-error" style="color: var(--neon-red); margin-top: 1rem; font-size: 0.8rem;"></div>
+            </div>
+        </div>
+
+        <div id="edit-profile-view" class="auth-wrapper hidden">
+            <div class="auth-card">
+                <h2 class="font-gaming" style="margin-bottom: 2.5rem;">Update <span>Dossier</span></h2>
+                <form id="edit-profile-form">
+                    <div class="form-group">
+                        <label>Gamer Name</label>
+                        <input type="text" id="edit-username" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>BGMI IGN</label>
+                        <input type="text" id="edit-bgmi-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Avatar URL</label>
+                        <input type="text" id="edit-avatar" class="form-input">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Update
+                        Records</button>
+                    <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 1rem;"
+                        onclick="switchView('profile')">Abort</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Registration View -->
+        <section id="registration-view" class="hidden">
+            <div class="auth-card" style="margin: 0 auto; max-width: 600px;">
+                <h2 class="font-gaming" style="margin-bottom: 2rem;">Join <span>Mission</span></h2>
+                <form id="reg-form">
+                    <div class="form-group">
+                        <label>Team Name</label>
+                        <input type="text" class="form-input" placeholder="ALPHA SQUAD" required>
+                    </div>
+                    <div class="form-group">
+                        <label>In-Game Role</label>
+                        <select class="form-input" style="background: #1a1a1c;">
+                            <option>Assaulter</option>
+                            <option>Sniper</option>
+                            <option>IGL</option>
+                            <option>Support</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Confirm
+                        Deployment</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="padding: 4rem 6%; background: #050506; text-align: center; border-top: 1px solid var(--border);">
+        <h2 class="font-gaming" style="color: var(--neon-green); margin-bottom: 1.5rem;">ELITEAGENT</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 400px; margin: 0 auto 2rem;">Global
+            headquarters for the most competitive BGMI operations.</p>
+        <div style="display: flex; justify-content: center; gap: 2rem;">
+            <a href="#" style="color: var(--text-secondary);">Twitter</a>
+            <a href="#" style="color: var(--text-secondary);">Instagram</a>
+            <a href="#" style="color: var(--text-secondary);">Discord</a>
+        </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
